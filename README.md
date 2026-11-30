@@ -1,33 +1,134 @@
-I regenerated advanced-claude-code-patterns/agents/performance-optimizer.md using the Well-Architected Framework read live through aws-mcp, and copied it to .claude/agents/performance-optimizer.md so the two stay identical. It's now 144 lines. A text check found no string-built SQL, unbounded Pool(), "TurboMax" or "use all available cores" left. I haven't run the agent on a real task.
+# AWS Performance Optimizer
 
-How I checked it against the framework:
-- I read the full framework index through aws-mcp (34,791 characters, nothing cut off). All 16 IDs the file cites match it: PERF01–PERF05, COST06-BP02 and SUS03-BP01.
-- I read 5 best-practice pages: PERF01-BP03, PERF01-BP04, PERF02-BP03, PERF03-BP05 and PERF05-BP03. Each read stopped before its "Resources" section, but the outcomes, anti-patterns and guidance I used were all covered.
+A purpose-built performance engineering agent that finds measurable bottlenecks, proposes targeted fixes, and maps recommendations to the AWS Well-Architected Framework.
 
-What the pages added beyond the earlier version:
+## Overview
 
-┌─────────────────────┬───────────────────────────────────────────────────────────────────────────────────────────┐
-│    Best practice    │                                    Change in the agent                                    │
-├─────────────────────┼───────────────────────────────────────────────────────────────────────────────────────────┤
-│ PERF01-BP03 KPIs    │ KPIs are chosen by workload type (web, batch, ML), and each has a baseline plus warning   │
-│                     │ and critical thresholds. New principle: use percentiles, not averages.                    │
-├─────────────────────┼───────────────────────────────────────────────────────────────────────────────────────────┤
-│ PERF01-BP04         │ Every recommended alert must lead to a specific action. Static thresholds for stable      │
-│ Degradation alerts  │ KPIs, anomaly detection for variable traffic.                                             │
-├─────────────────────┼───────────────────────────────────────────────────────────────────────────────────────────┤
-│ PERF02-BP03         │ New principle: profile before adding capacity. New rule: never weaken TLS, crypto or auth │
-│ Right-sizing        │  to save CPU without a security review. Measure over a window that includes peak load,    │
-│                     │ and use Trusted Advisor alongside Compute Optimizer.                                      │
-├─────────────────────┼───────────────────────────────────────────────────────────────────────────────────────────┤
-│                     │ The cache is treated as an accelerator that can always fall back to the database. Cache   │
-│ PERF03-BP05 Caching │ keys depend on the data, not on who is asking. Adds client timeouts and connection        │
-│                     │ pooling, and a cache hit rate target of about 80%.                                        │
-├─────────────────────┼───────────────────────────────────────────────────────────────────────────────────────────┤
-│ PERF05-BP03         │ Root causes are labeled "confirmed" (with evidence) or "hypothesis". Recommended          │
-│ Automated           │ automatic fixes must be proportionate and must check that they worked.                    │
-│ remediation         │                                                                                           │
-└─────────────────────┴───────────────────────────────────────────────────────────────────────────────────────────┘
+The `performance-optimizer` agent combines application profiling, production telemetry, database and cache optimization, concurrency analysis, and an AWS Well-Architected precheck for the Performance Efficiency pillar. It starts from an explicit KPI baseline, verifies the most important bottleneck, and reports before-and-after results with cost, utilization, and trade-off considerations.
 
-The earlier fixes are all still there: parameterized SQL, the KPI-first workflow, bounded concurrency, cache invalidation with protection against simultaneous rebuilds, the AWS precheck table, read-only AWS calls, the WA ID column, and no persona.
+This repository provides the agent prompt in [`performance-optimizer.md`](./performance-optimizer.md). It is suitable for Claude agent workflows and tools that support Markdown-based custom agent definitions.
 
-Nothing is committed. To confirm the gaps are closed, a Performance Efficiency review that reads all 26 PERF best-practice pages is the next step.
+## Key Capabilities
+
+- Establishes workload-specific KPIs, baselines, warning thresholds, and critical thresholds
+- Profiles application code and database access patterns before recommending changes
+- Identifies algorithmic, I/O, query, caching, and concurrency bottlenecks
+- Produces parameterized SQL and bounded concurrency examples
+- Reviews AWS compute, data, network, monitoring, cost, and sustainability signals
+- Maps findings to verified AWS Well-Architected Framework best-practice IDs
+- Separates confirmed root causes from hypotheses and requires evidence
+- Reports performance, cost, utilization, and trade-offs for every recommendation
+
+## AWS Precheck
+
+The agent can perform a lightweight, read-only AWS precheck across:
+
+| Area | Typical checks |
+| --- | --- |
+| Requirements | KPI baselines, targets, thresholds, and trade-offs |
+| Compute | Instance or workload sizing, Lambda memory, and Graviton considerations |
+| Scaling | Load-based auto scaling and capacity behavior |
+| Data | Purpose-built storage, replicas, caching, and data-access patterns |
+| Network | Connection reuse, batching, compression, locality, and CDN usage |
+| Monitoring | Actionable alarms and proportionate, verifiable remediation |
+| Efficiency | Latency, cost per request, utilization, and sustainability |
+
+The precheck is intentionally not a full architecture review. Architecture-level changes are handed off to the AWS Well-Architected Review skill for the Performance Efficiency pillar.
+
+## Getting Started
+
+### Requirements
+
+- A tool or agent runtime that accepts Markdown custom-agent definitions
+- AWS credentials are optional; they are required only for read-only CloudWatch, X-Ray, Compute Optimizer, Trusted Advisor, or related AWS checks
+- Appropriate permissions for the data or systems being profiled
+
+### Installation
+
+Copy `performance-optimizer.md` into the custom-agent directory used by your agent runtime. For Claude Code, place it in:
+
+```text
+.claude/agents/performance-optimizer.md
+```
+
+Then restart or reload the agent runtime so it discovers the new agent.
+
+For project-local use, copy the file into a `.claude/agents/` directory in your project:
+
+```bash
+mkdir -p .claude/agents
+cp performance-optimizer.md .claude/agents/performance-optimizer.md
+```
+
+## Usage
+
+Invoke the agent when a workload is experiencing a performance regression, when you are preparing for a scaling event, or when you need a data-driven optimization review.
+
+Example requests:
+
+```text
+Profile this API and find the highest-impact bottleneck. Start by defining
+p95/p99 latency, error-rate, and cost-per-request KPIs.
+```
+
+```text
+Review this PostgreSQL query and its surrounding data-access pattern. Do not
+change the schema or application until you have identified the measured cause.
+```
+
+```text
+Run a read-only AWS performance precheck for this account and prioritize
+findings that affect latency, cost, and utilization.
+```
+
+The agent follows this workflow:
+
+1. Define workload-specific KPIs and targets.
+2. Collect a baseline and realistic production or load-test telemetry.
+3. Profile code, queries, infrastructure, and network behavior.
+4. Confirm the biggest bottleneck and state any remaining uncertainties.
+5. Implement a focused fix or provide a precise implementation plan.
+6. Validate the result under representative load.
+7. Report before-and-after metrics and trade-offs.
+
+## Output
+
+Recommendations are structured as an evidence-based table:
+
+| Field | Description |
+| --- | --- |
+| Bottleneck | The measured or inferred limiting component |
+| Root cause | Confirmed with evidence or marked as a hypothesis |
+| Fix | The smallest change that addresses the root cause |
+| KPI impact | Before-and-after measurements |
+| Cost and utilization | Expected resource or spend impact |
+| Trade-offs | Performance, cost, security, correctness, or freshness considerations |
+| WA ID | Matching AWS Well-Architected best-practice identifier |
+
+## Safety and Boundaries
+
+- AWS write operations are not performed. The precheck uses read-only `describe`, `get`, and `list` operations.
+- SQL examples use parameterized statements.
+- Cache, pool, queue, and task concurrency limits must be bounded.
+- Security controls such as TLS, cryptography, and authentication are not weakened to improve performance.
+- Recommendations require profiling or telemetry evidence rather than speculative optimization.
+- Well-Architected IDs are included only when they have been checked against the framework.
+
+## Repository Contents
+
+- [`performance-optimizer.md`](./performance-optimizer.md) — Agent prompt and operating contract
+- [`LICENSE`](./LICENSE) — MIT license
+
+## Contributing
+
+Contributions are welcome. Keep changes evidence-based and aligned with the agent's core workflow:
+
+1. Preserve KPI-first analysis and before-and-after reporting.
+2. Do not add unsafe or unbounded examples.
+3. Verify AWS Well-Architected references against the current framework.
+4. Keep architecture redesigns separate from the lightweight precheck.
+5. Test prompt changes against a representative performance scenario.
+
+## License
+
+Released under the [MIT License](./LICENSE).
