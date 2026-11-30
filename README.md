@@ -6,7 +6,7 @@ A purpose-built performance engineering agent that finds measurable bottlenecks,
 
 The `performance-optimizer` agent combines application profiling, production telemetry, database and cache optimization, concurrency analysis, and an AWS Well-Architected precheck for the Performance Efficiency pillar. It starts from an explicit KPI baseline, verifies the most important bottleneck, and reports before-and-after results with cost, utilization, and trade-off considerations.
 
-This repository provides the agent prompt in [`performance-optimizer.md`](./performance-optimizer.md). It is suitable for Claude agent workflows and tools that support Markdown-based custom agent definitions.
+This repository provides the agent prompt in [`performance-optimizer.md`](./performance-optimizer.md), along with assessment reports documenting its review against the AWS Well-Architected Framework. The agent definition is suitable for Claude agent workflows and tools that support Markdown-based custom agent definitions.
 
 ## Key Capabilities
 
@@ -117,7 +117,12 @@ Recommendations are structured as an evidence-based table:
 ## Repository Contents
 
 - [`performance-optimizer.md`](./performance-optimizer.md) — Agent prompt and operating contract
+- [`performance-optimizer-wa-report.md`](./performance-optimizer-wa-report.md) — Initial gap analysis against the Performance Efficiency pillar
+- [`performance-optimizer-overall-summary.md`](./performance-optimizer-overall-summary.md) — Summary of the review process, findings, and follow-up
+- `aws-well-architected-review-report.md` — A separate detailed review report; not linked here because it carries a confidential distribution notice
 - [`LICENSE`](./LICENSE) — MIT license
+
+These reports document static reviews of the agent prompt. They are not assessments of a deployed workload or AWS account, and earlier findings may describe the prompt before subsequent updates.
 
 ## Contributing
 
