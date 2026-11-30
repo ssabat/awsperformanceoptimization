@@ -1,11 +1,3 @@
-# Performance Optimizer Agent: Well-Architected Gap Analysis
-
-**Subject:** `advanced-claude-code-patterns/agents/performance-optimizer.md` (202 lines, model: opus)
-**Benchmark:** AWS Well-Architected Framework, Performance Efficiency pillar (PERF01-PERF05), plus cross-pillar impacts
-**Date:** 2026-11-30
-
----
-
 ## 1. Executive Summary
 
 The agent is a solid **code-level** optimizer: its "measure first, profile, before/after metrics" discipline matches the pillar's spirit and PERF05 (process and culture). However, it has **no cloud or architecture awareness**. Of the five Performance Efficiency questions, it fully covers none, partially covers three, and misses two. It also contains one security defect in sample code and principles that conflict with the Cost and Sustainability pillars.

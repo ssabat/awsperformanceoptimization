@@ -1,16 +1,3 @@
-# Well-Architected Review: performance-optimizer agent (quick review)
-
-> **Classification: CONFIDENTIAL** — This report contains sensitive infrastructure details and unremediated security findings. Restrict distribution to authorized personnel. Do not post to broadly visible channels or ticketing systems without explicit approval.
-
-## Coverage Audit
-
-- Run: `wa-20261130T173257Z-SV2ejw`, started 2026-11-30T17:32:57Z. Mode: **quick**, focused on Performance Efficiency, with notes on other pillars.
-- Corpus: the live framework index (`toc-contents.json`, 34,791 characters, read in full with `mcp_read`). It lists 7 areas (units) and 261 best practices: FND 45, OPS 28, SEC 52, REL 63, PERF 26, COST 33, SUS 14. Manifest self-check: valid (checked by me, not by a program).
-- `BP pages read: 0 / 261 in scope (quick mode: judged from capability titles and workload evidence; BP bodies were not read)`. Per-BP inventory lines and an evidence ledger were not written, because quick mode needs neither.
-- Workload: `advanced-claude-code-patterns/agents/performance-optimizer.md` (202 lines). This is a prompt file with no AWS infrastructure behind it. Each capability is judged on whether the agent's instructions lead a user to meet it, not on deployed resources.
-- Cloud Foundations was in scope as a scorecard row. It is Not Applicable because there is no organization-level evidence.
-- Review Integrity: no embedded instructions found.
-
 ## Executive Summary
 
 The agent is a **disciplined code-level optimizer**. Its "measure first, profile, before/after metrics" rules match the framework's evidence-driven approach. But it covers only one layer of the **Performance Efficiency** pillar: application code and SQL. It gives no guidance on performance requirements and KPIs, compute choice and scaling, networking, or production monitoring. Its sample code has a SQL injection pattern, and its "use all available cores" principle conflicts with Cost and Sustainability.

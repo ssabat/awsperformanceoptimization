@@ -1,22 +1,8 @@
-# Overall Summary: Performance Optimizer Agent vs AWS Well-Architected
+## 1. Executive Summary
 
-**Date:** 2026-11-30
-**Subject:** `advanced-claude-code-patterns/agents/performance-optimizer.md`
+The agent is strong at code-level performance optimization but only partially implements the AWS Well-Architected Framework's Performance Efficiency pillar. It has strong guidance for profiling, SQL optimization, caching, and validation, but limited coverage of workload requirements, compute, scaling, networking, and production monitoring.
 
-## 1. What was done
-
-| Step | Action | Output |
-|---|---|---|
-| 1 | Read the agent definition (202 lines): principles, rules, code samples, output format | Baseline understanding |
-| 2 | First pass: compared the agent with the Performance Efficiency pillar from general knowledge plus one AWS docs search | `performance-optimizer-wa-report.md` |
-| 3 | Ran the `aws-well-architected-review` skill in **quick mode** (you chose it for a 2-page, low-token report) | `aws-well-architected-review-report.md` |
-| 4 | Read the **live** Well-Architected index (all 261 best practices in 7 areas) and recorded a checked manifest | Current PERF01-PERF05 capability names and IDs |
-| 5 | Scored each Performance Efficiency capability, added notes on the other pillars, ranked risks, built an Eisenhower priority plan | Findings H1-H2, M1-M4, L1-L3 |
-| 6 | Deleted the temporary working files. Changed nothing in the repo. | Clean git tree |
-
-**Limits:** Quick mode judged each capability from its title and the agent text. The 26 PERF best-practice pages were not read in full. No AWS account or running workload was assessed, because the agent is a prompt file, not infrastructure.
-
-**Correction:** The first report used older names for the Performance Efficiency areas. The live framework now uses PERF01 *Validate workload performance requirements*, PERF02 *Compute and hardware*, PERF03 *Data management*, PERF04 *Networking and content delivery* and PERF05 *Monitor, test, and improve workload performance*. The skill-based report uses the correct names, so treat it as authoritative.
+**Performance Efficiency maturity: 2 / 5.**
 
 ## 2. Key results
 
