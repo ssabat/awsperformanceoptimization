@@ -48,8 +48,8 @@
 2. **Next 1-4 weeks:** Add the infrastructure precheck section and a WA mapping column to the agent's output format.
 3. **Afterwards:** Run a pillar-scoped review that reads all 26 PERF best-practice pages to confirm the gaps are closed.
 
-## 5. Deliverables (in `/Users/sunilsabat/awshack/`)
+## 5. Deliverables (in this repository)
 
-- `performance-optimizer-wa-report.md`: first-pass gap analysis
-- `aws-well-architected-review-report.md`: skill-based quick review (authoritative)
-- `performance-optimizer-overall-summary.md`: this summary
+- [`performance-optimizer-wa-report.md`](./performance-optimizer-wa-report.md): first-pass gap analysis
+- [`aws-well-architected-review-report.md`](./aws-well-architected-review-report.md): skill-based quick review (authoritative)
+- [`performance-optimizer-overall-summary.md`](./performance-optimizer-overall-summary.md): this summary
