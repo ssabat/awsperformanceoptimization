@@ -134,6 +134,14 @@ Contributions are welcome. Keep changes evidence-based and aligned with the agen
 4. Keep architecture redesigns separate from the lightweight precheck.
 5. Test prompt changes against a representative performance scenario.
 
+## Testing
+
+Run the test suite from the `advanced-claude-code-patterns/` directory:
+
+```bash
+uv run --no-project --with pytest --with pyyaml pytest tests/ -v
+```
+
 ## License
 
 Released under the [MIT License](./LICENSE).
