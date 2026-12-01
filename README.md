@@ -136,11 +136,15 @@ Contributions are welcome. Keep changes evidence-based and aligned with the agen
 
 ## Testing
 
-Run:
+The pytest suite statically checks the agent definition for valid YAML frontmatter, required sections and structure, well-formed AWS Well-Architected references, safe code examples, bounded concurrency, read-only AWS CLI commands, and account-ID or credential-like strings.
+
+`uv` installs pytest and PyYAML for this run without requiring a project environment. From the repository root, run:
 
 ```bash
 uv run --no-project --with pytest --with pyyaml pytest tests/ -v
 ```
+
+The tests currently read `agents/performance-optimizer.md` and compare it with `.claude/agents/performance-optimizer.md`; both files must exist and match for the suite to pass.
 
 ## License
 
