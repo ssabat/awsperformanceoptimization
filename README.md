@@ -136,7 +136,7 @@ Contributions are welcome. Keep changes evidence-based and aligned with the agen
 
 ## Testing
 
-Run the test suite from the `advanced-claude-code-patterns/` directory:
+Run:
 
 ```bash
 uv run --no-project --with pytest --with pyyaml pytest tests/ -v
