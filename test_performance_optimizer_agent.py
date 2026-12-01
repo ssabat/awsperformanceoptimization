@@ -4,7 +4,7 @@ The agent is a Markdown file, so these tests check what can go wrong in it:
 frontmatter, the structure rules in CLAUDE.md, the two copies staying in sync,
 and the code examples matching the agent's own Behavioral Contract.
 
-Run from advanced-claude-code-patterns/:
+Run :
     uv run --with pytest --with pyyaml pytest tests/ -v
 """
 
